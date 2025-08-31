@@ -1,0 +1,46 @@
+type Query {
+
+  getUsers:[User!]!
+
+  getUserByid(id:ID!):User!
+
+  getAllPets:[Pet!]!
+
+  getAllDogs:[Pet!]!
+
+  getAllCats:[Pet!]!
+
+  getMessages(receiverId:ID!):[Message!]!
+
+  getPetByUser:[Pet!]!
+
+}
+
+type Mutation {
+
+   signUp(name:String!,email:String!,password:String!):signUpResponse!
+
+   signIn(email:String!,password:String!):signInResponse!
+
+   addPet(name:String!,category:String!,breed:String!,location:String!,illness:String!,vacination:String!,price:Int!,photos:[String!]!):Pet!
+
+   deletePetByUser(id:ID!):[Pet!]!
+
+   forgotPassword(email:String!,newPassword:String!):User!
+
+   sendMailForOTP(email:String!):SendMailResponse!
+
+   verifyOTP(email:String!,otp:String!):verifyOTPResponse!
+
+   sendMessage(senderId:ID!,receiverId:ID!,petId:ID!,message:String!):Message!
+
+   updatePet(_id:ID!,name:String!,category:String!,breed:String!,location:String!,illness:String!,vacination:String!,price:String!):Pet!
+
+}
+
+
+type Subscription {
+
+    messageSent(receiverId:String!):Message!
+
+}

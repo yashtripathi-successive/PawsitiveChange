@@ -1,0 +1,75 @@
+type User{
+    _id:ID!
+    name:String!
+    email:String!
+    password:String!
+}
+
+type signInResponse{
+    name:String!
+    email:String!
+    password:String!
+    token:String!
+}
+
+type signUpResponse{
+    name:String!
+    email:String!
+    password:String!
+    token:String!
+}
+
+type authPayload{
+    token:String!
+    user:User!
+}
+
+type Pet{
+    _id:ID!
+    name:String!
+    category:String!
+    breed:String!
+    postedBy:User!
+    location:String!
+    illness:String!
+    vacination:String!
+    price:Int!
+    photos:[String!]!
+}
+
+type PetsPerUser{
+    _id:ID!
+    name:String!
+    category:String!
+    breed:String!
+    postedBy:User!
+    location:String!
+    illness:String!
+    vacination:String!
+    price:Int!
+    photos:[String!]!
+}
+
+type Message{
+    _id:ID!
+    senderId:ID!
+    receiverId:ID!
+    petId:ID!
+    message:String!
+}
+
+type SendMailResponse {
+  success: Boolean!
+  message: String!
+}
+
+type verifyOTPResponse {
+  success: Boolean!
+  token:String!
+  message: String!
+}
+
+type sendMessageResponse{
+    success: Boolean!
+    message: String!
+}
