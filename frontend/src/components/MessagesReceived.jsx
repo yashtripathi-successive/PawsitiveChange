@@ -6,7 +6,7 @@ import { createClient } from 'graphql-ws'
 const MessagesReceived = () => {
   const [messages, setMessages] = useState([])
   const [notification, setNotification] = useState(null) 
-
+  
   const token = sessionStorage.getItem("token")
   const { id } = jwtDecode(token)
 
@@ -33,7 +33,6 @@ const MessagesReceived = () => {
       }
     }
   `
-
 
   useEffect(() => {
     const fetchMessages = async () => {
