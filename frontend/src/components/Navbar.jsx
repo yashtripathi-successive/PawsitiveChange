@@ -1,10 +1,10 @@
 import { AppBar, Box, Button, Toolbar, Typography } from '@mui/material'
 import {Link} from "react-router-dom"
-import React from 'react'
 
 
 const Navbar = ({userName,handleLogout}) => {
-    const storedUser = sessionStorage.getItem("email")
+    
+  const storedUser = sessionStorage.getItem("email")
   return (
     <AppBar position="static"  sx={{ mb: 4, background: "#1D7A82", backdropFilter: "blur(12px)",
     borderRadius: "12px",

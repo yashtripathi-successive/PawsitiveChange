@@ -11,13 +11,13 @@ import LoginWithOTP from '../pages/LoginWithOTP'
 import MessageOwner from '../pages/MessageOwner'
 import ProtectedRoute from './ProtectedRoute'
 
-const Router = () => {
+const Router = ({setUserName}) => {
   return (
     <>
     <Routes>
       <Route path="/" element={<LandingPage/>}/>
       <Route path="/browsepets" element={ <BrowsePets/>}/>
-      <Route path="/login" element={<Login/>}/>
+      <Route path="/login" element={<Login  setUserName={setUserName}/>}/>
       <Route path="/signup" element={<Signup/>}/>
       <Route path="/postpet" element={<PostPet/>}/>
       {/* <Route path="/mylisting/" element={<MyListing />} /> */}

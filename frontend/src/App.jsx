@@ -24,25 +24,13 @@ export default function App() {
     setUserName(null)
     navigate('/')
   }
-  useEffect(() => {
-    const syncUserName = () => {
-      setUserName(sessionStorage.getItem("name"))
-    }
 
-    window.addEventListener("storage", syncUserName)
-
-    syncUserName()
-
-    return () => {
-      window.removeEventListener("storage", syncUserName)
-    }
-  }, [])
   return (
     
      <Box sx={{ display:"flex", flexDirection: "column", minHeight: "100vh" }} >
         <Navbar userName={userName} handleLogout={handleLogout}/>
             <Box sx={{ flex : 1}}>
-                <Router/>
+                <Router  setUserName={setUserName}/>
             </Box>
         <Footer/>
     </Box>

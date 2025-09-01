@@ -11,9 +11,9 @@ import {
 } from "@mui/material"
 import LoginWithOTP from "./LoginWithOTP"
 
-export default function Login({ onSwitch }) {
+export default function Login({ onSwitch, setUserName }) {
   //localStorage.setItem("token", data.signIn.token);
-
+  
 const  SIGN_IN_USER = `
     mutation ($email: String!, $password: String!) {
     signIn(email: $email, password: $password) {
@@ -57,7 +57,8 @@ const handleSubmit = async (e) => {
       const { token, name } = result.data.signIn
       sessionStorage.setItem("token", token) 
       sessionStorage.setItem("name",name)
-      window.dispatchEvent(new Event("storage"))
+      setUserName(name)
+      //window.dispatchEvent(new Event("storage"))
       alert(`Welcome back, ${name}!`)
       navigate("/",{replace:true})
 
