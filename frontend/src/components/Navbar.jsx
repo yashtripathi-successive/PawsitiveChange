@@ -11,7 +11,7 @@ const Navbar = ({userName,handleLogout}) => {
     boxShadow: "0px 4px 20px rgba(0,0,0,0.1)",
     color:"white" }}>
         <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
-            <Typography variant="h6" > 
+            <Typography variant="h6" component={Link} to="/" sx={{textDecoration:"none", color:"white", fontWeight:"bold"}}> 
                  Pawsitive Change
             </Typography>
             <Box>
